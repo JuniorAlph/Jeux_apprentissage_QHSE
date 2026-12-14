@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMUQHSE - Simulateur QHSE</title>
+  <link rel="stylesheet" href="Styles/style.css">
+</head>
+<body>
+
+
+<header class="topbar">
+  <div class="brand">
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+    <span class="brand-icon">🛡️</span>
+    <div>
+      <h1>SIMU<span>QHSE</span></h1>
+      <small>Apprendre • Simuler • Progresser</small>
+    </div>
+  </div>
+  <button class="home-button" onclick="goHome()">⌂ Accueil</button>
+</header>
+
+<div id="sidebarOverlay" class="sidebar-overlay"
+     onclick="closeSidebar()"></div>
+
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-heading">
+    <h2>SIMUQHSE</h2>
+    <button onclick="closeSidebar()">✕</button>
+  </div>
+
+  <button class="sidebar-link" onclick="goHome(); closeSidebar()">
+    <span>▦</span> Accueil / Tableau de bord
+  </button>
+
+  <div class="sidebar-divider"></div>
+
+  <button class="sidebar-link" onclick="showSectors(); closeSidebar()">
+    <span>🏭</span> Secteurs professionnels
+  </button>
+
+  <div class="sidebar-divider"></div>
+
+  <button class="sidebar-link" onclick="openFeature('missions')">
+    <span>☑</span> Missions et simulations
+  </button>
+
+  <button class="sidebar-link" onclick="openFeature('bibliotheque')">
+    <span>▣</span> Bibliothèque QHSE
+  </button>
+
+  <button class="sidebar-link" onclick="openFeature('assistant')">
+    <span>🧠</span> Assistant intelligent
+  </button>
+
+  <button class="sidebar-link" onclick="openFeature('statistiques')">
+    <span>📈</span> Mes statistiques et progression
+  </button>
+
+  <button class="sidebar-link" onclick="openFeature('profil')">
+    <span>♙</span> Mon profil
+  </button>
+</aside>
+
+
+<main>
+
+  <!-- ACCUEIL -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <span class="tag">PLATEFORME D'APPRENTISSAGE INTERACTIF</span>
+      <h2>Le QHSE devient une expérience.</h2>
+      <p>
+        Découvre les métiers, identifie les dangers, analyse les risques
+        et apprends à maîtriser les situations professionnelles.
+      </p>
+      <button class="primary-btn" onclick="showSectors()">
+        Commencer l'expérience →
+      </button>
+    </div>
+
+    <section class="home-journey" aria-labelledby="homeJourneyTitle">
+      <div>
+        <span class="tag">TON PARCOURS SST</span>
+        <h3 id="homeJourneyTitle">Prêt à commencer sur le terrain ?</h3>
+        <p id="homeJourneyText">Choisis un secteur, étudie une leçon et progresse à ton rythme.</p>
+      </div>
+      <div class="home-journey-progress">
+        <div class="journey-count">
+          <strong id="homeActivityCount">0 / 780</strong>
+          <span id="homeActivityLabel">étapes validées</span>
+        </div>
+        <div class="progress-track" aria-label="Progression totale">
+          <div id="homeProgressBar" class="progress-fill"></div>
+        </div>
+        <button id="homeResumeButton" class="primary-btn" onclick="SecurityTraining.resume()">
+          Choisir mon secteur →
+        </button>
+      </div>
+    </section>
+
+    <div class="features">
+      <div class="feature-card">
+        <span>🎯</span>
+        <h3>Apprendre</h3>
+        <p>Acquérir des connaissances QHSE.</p>
+      </div>
+      <div class="feature-card">
+        <span>🧪</span>
+        <h3>Simuler</h3>
+        <p>Faire face à des situations professionnelles.</p>
+      </div>
+      <div class="feature-card">
+        <span>🏆</span>
+        <h3>Progresser</h3>
+        <p>Évoluer à travers plusieurs niveaux.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIX SECTEURS -->
+  <section id="sectors" class="page">
+    <div class="section-heading">
+      <span class="tag">ÉTAPE 01</span>
+      <h2>Choisis ton secteur d'activité</h2>
+      <p>Explore les enjeux QHSE de différents environnements professionnels.</p>
+    </div>
+
+    <div class="sector-grid" id="sectorGrid"></div>
+  </section>
+
+  <!-- TABLEAU DE BORD DES DOMAINES -->
+  <section id="domains" class="page">
+    <button class="back-btn" onclick="showSectors()">← Retour aux secteurs</button>
+
+    <div class="section-heading">
+      <span class="tag">TABLEAU DE BORD DU SECTEUR</span>
+      <h2 id="sectorTitle">Secteur</h2>
+      <p id="sectorDescription"></p>
+    </div>
+
+    <div class="progress-panel">
+      <div class="progress-info">
+        <strong>Ta progression dans ce secteur</strong>
+        <span id="sectorProgressText">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="sectorProgressBar" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <h3 class="subheading">Les 4 domaines QHSE</h3>
+    <div class="domain-grid" id="domainGrid"></div>
+  </section>
+
+  <!-- NIVEAUX -->
+  <section id="levels" class="page">
+    <button class="back-btn" onclick="showDomains()">← Retour au tableau de bord</button>
+
+    <div class="section-heading">
+      <span class="tag">PARCOURS DE FORMATION</span>
+      <h2 id="domainTitle">Domaine</h2>
+      <p id="domainDescription"></p>
+    </div>
+
+    <div class="level-list" id="levelList"></div>
+  </section>
+
+  <!-- PARCOURS SÉCURITÉ -->
+  <section id="securityHome" class="page">
+    <button class="back-btn" onclick="showDomains()">← Retour au tableau de bord</button>
+    <div class="section-heading">
+      <span class="tag">PARCOURS SST SECTORIEL</span>
+      <h2 id="securitySectorTitle">Sécurité</h2>
+      <p id="securitySectorDescription"></p>
+    </div>
+    <div id="securityJourney"></div>
+    <div id="securityStats" class="security-stats"></div>
+    <div id="securityFilters" class="security-filters" aria-label="Filtrer les activités"></div>
+    <div id="securityLevels" class="security-levels"></div>
+  </section>
+
+  <section id="securityLevel" class="page">
+    <button class="back-btn" onclick="SecurityTraining.openCurrent()">← Retour au parcours Sécurité</button>
+    <div class="section-heading">
+      <span class="tag" id="securityLevelTag">NIVEAU SST</span>
+      <h2 id="securityLevelTitle"></h2>
+      <p id="securityLevelDescription"></p>
+    </div>
+    <div id="securityLevelProgress"></div>
+    <div id="securityLevelContent"></div>
+  </section>
+
+  <!-- MISSION -->
+  <section id="mission" class="page">
+    <button class="back-btn" onclick="showLevels()">← Retour aux niveaux</button>
+
+    <div class="mission-header">
+      <span class="tag" id="missionTag">MISSION</span>
+      <h2 id="missionTitle"></h2>
+      <p id="missionDescription"></p>
+    </div>
+
+    <div class="question-panel">
+      <div class="question-top">
+        <span id="questionNumber">Question 1</span>
+        <span id="questionScore">Score : 0</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="questionProgress" class="progress-fill"></div>
+      </div>
+
+      <h3 id="questionText"></h3>
+      <div id="answerList" class="answer-list"></div>
+
+      <div id="feedback" class="feedback hidden"></div>
+
+      <button id="validateButton" class="primary-btn" onclick="validateAnswer()">
+        Valider ma réponse
+      </button>
+
+      <button id="nextButton" class="primary-btn hidden" onclick="nextQuestion()">
+        Question suivante →
+      </button>
+    </div>
+  </section>
+
+  <!-- RESULTATS -->
+  <section id="results" class="page">
+    <div class="result-card">
+      <div class="result-icon" id="resultIcon">🏆</div>
+      <span class="tag">MISSION TERMINÉE</span>
+      <h2 id="resultTitle">Bravo !</h2>
+      <p id="resultMessage"></p>
+
+      <div class="score-circle">
+        <strong id="finalScore">0/0</strong>
+        <span>Bonnes réponses</span>
+      </div>
+
+      <p id="resultPercentage"></p>
+
+      <button class="primary-btn" onclick="showLevels()">
+        Revenir aux niveaux
+      </button>
+      <button class="secondary-btn" onclick="showDomains()">
+        Tableau de bord
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>SIMUQHSE © 2026 — Apprendre le QHSE autrement.</p>
+  <p>On n'apprend pas seulement le QHSE. On le vit.</p>
+</footer>
+
+<script src="scripts/wolf.js"></script>
+<script src="scripts/security/training.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>
